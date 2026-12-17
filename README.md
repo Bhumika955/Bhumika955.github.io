@@ -10,7 +10,7 @@
 
 ## About
 
-A multi-page portfolio with a case study for each project, an experience timeline and a skills page that shows where each skill was used. Built with Next.js (static export), TypeScript, Tailwind CSS and Framer Motion, and hosted on GitHub Pages.
+A multi-page portfolio with a case study for each project, an experience timeline and a skills page that shows where each skill was used. Built with Next.js (static export), TypeScript, Tailwind CSS and Framer Motion and hosted on GitHub Pages.
 
 ## Pages
 
