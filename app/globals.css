@@ -1,3 +1,59 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+:root {
+  color-scheme: light;
+}
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-ivory font-sans text-ink antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #c9bee6;
+  color: #2a2931;
+}
+
+:focus-visible {
+  outline: 2px solid #2a2931;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* A bare `grid` gets one shrinkable column, so wide children can never stretch the page on phones.
+   Responsive grid-cols utilities still override this. */
+@layer components {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* underline that draws in on hover */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-draw:hover {
+  background-size: 0 2px;
+  background-position: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-bob {
+    animation: none;
+  }
+}
