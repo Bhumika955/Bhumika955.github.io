@@ -1,46 +1,60 @@
 # Bhumika Banke — Portfolio
 
-Live: [bhumika955.github.io](https://bhumika955.github.io)
+Live: [bhumika955.github.io/portfolio-new](https://bhumika955.github.io/portfolio-new/)
 
-## About
-BTech CSE final year student from Bhopal, building AI-powered web applications with React, Next.js & modern tech.
+Multi-page MERN / Full Stack developer portfolio built with Next.js (static export), Tailwind CSS and Framer Motion.
 
-## Tech Stack
-- Next.js 16
-- Tailwind CSS
-- JavaScript
+## Pages
+- `/` Home
+- `/about` About
+- `/projects` All projects (filterable)
+- `/projects/[slug]` Case studies: rentless, interviewiq, talentai-nexus, ai-spend-audit, labellift, store-rating-app, amazon-clone, home-renovation-marketplace
+- `/experience` Experience timeline
+- `/skills` Skills, with where each one was used
+- `/contact` Contact
 
-## Sections
-- Hero — Introduction + Stats
-- Skills — Technical skills
-- Experience — LabelLift SDE Intern
-- Projects — 4 real projects
-- Contact — Email + Social links
+## Edit content
+Everything (profile, links, experience, projects, skills) lives in `lib/content.ts`.
 
-## Projects Featured
-- [TalentAI-Nexus](https://github.com/Bhumika955/TalentAI-Nexus) — AI powered career platform
-- [Theme Changer](https://github.com/Bhumika955/theme-changer) — Dynamic theme switcher
-- [Password Generator](https://github.com/Bhumika955/password-generator) — Secure password generator
-- [Photo Gallery](https://github.com/Bhumika955/photo-gallery) — Responsive photo gallery with animations
+- New project: add an object to `projects` (copy an existing one). Its page is created automatically. Add a matching sketch in `components/Screens.tsx`.
+- Live demo: set `live: "https://..."` on the project.
+- Link an experience to a case study: set `project: "slug"` on the job.
+- Real screenshots: put images in `public/projects/` and set `screenshots: ["/projects/name-1.png"]`. They replace the illustrative sketches.
+- Colours: `tailwind.config.js` (ivory, sage, lav, rose, sky, peach).
 
-## Run Locally
+## Run locally
 ```bash
-git clone https://github.com/Bhumika955/Bhumika955.github.io
-cd portfolio-website
 npm install
 npm run dev
 ```
+Open `http://localhost:3000/portfolio-new/` (the site uses `basePath: "/portfolio-new"`).
 
-## Deploy
+## Deploy (GitHub Pages with GitHub Actions)
+The site is built and deployed automatically on every push to `main`. No need to copy the `out/` folder.
+
+### First-time setup
+1. Create a new **public** repository named `portfolio-new` on GitHub (no README, no .gitignore).
+2. Push this project to it:
+   ```bash
+   git init
+   git add .
+   git commit -m "New portfolio"
+   git branch -M main
+   git remote add origin https://github.com/Bhumika955/portfolio-new.git
+   git push -u origin main
+   ```
+   Or use **Add file → Upload files** on GitHub and drag in the project files (including the `.github` folder).
+3. Go to **Settings → Pages → Source** and select **GitHub Actions**.
+4. Open the **Actions** tab. The `Deploy` workflow takes 2-3 minutes. When it is green, the site is live at `https://bhumika955.github.io/portfolio-new/`.
+
+### Every update after that
 ```bash
-npm run build
-# Copy out/ files to root
 git add .
-git commit -m "deploy"
-git push origin main --force
+git commit -m "update portfolio"
+git push origin main
 ```
 
-## Contact
-- Email: bhumikabanke2509@gmail.com
-- LinkedIn: [Bhumika Banke](https://linkedin.com/in/bhumika-banke-bb72b6262)
-- GitHub: [Bhumika955](https://github.com/Bhumika955)
+### Use it as the main site (`bhumika955.github.io`)
+1. In `next.config.mjs`, remove the `basePath` line.
+2. In `lib/content.ts`, change `resume` to `"/Bhumika_Banke_Full_Stack_Developer_Resume.pdf"`.
+3. Push the project to the `bhumika955.github.io` repository with the same `.github/workflows/deploy.yml`, and set **Settings → Pages → Source** to **GitHub Actions**.
